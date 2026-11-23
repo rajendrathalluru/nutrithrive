@@ -1,12 +1,18 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
+import { accessService } from './services/accessService';
 
+jest.mock('./services/accessService');
 jest.mock('./components/NutriThriveChatbot', () => function MockChatbot({ onBackToHome }: { onBackToHome: () => void }) {
   return <main aria-label="Recipe chat"><button onClick={onBackToHome}>Back to Home</button></main>;
 });
 
+const statusMock = accessService.status as jest.Mock;
+
 beforeEach(() => {
+  jest.resetAllMocks();
+  statusMock.mockResolvedValue({ enabled: false, authenticated: true });
   window.history.replaceState(null, '', '/');
 });
 
@@ -15,36 +21,47 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
-test('opens the landing page at the root URL', () => {
+test('opens the landing page at the root URL without checking access or asking for a password', () => {
+  statusMock.mockResolvedValue({ enabled: true, authenticated: false });
   render(<App />);
   expect(screen.getByRole('button', { name: 'Get Started' })).toBeInTheDocument();
   expect(screen.queryByRole('main', { name: 'Recipe chat' })).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('Access password')).not.toBeInTheDocument();
+  expect(statusMock).not.toHaveBeenCalled();
 });
 
-test.each(['/chat', '/chat/', '/chat?from=bookmark'])('opens the chat directly at %s', path => {
+test('asks for a password only when navigating to the chat route', async () => {
+  statusMock.mockResolvedValue({ enabled: true, authenticated: false });
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Get Started' }));
+  expect(await screen.findByLabelText('Access password')).toBeInTheDocument();
+  expect(screen.queryByRole('main', { name: 'Recipe chat' })).not.toBeInTheDocument();
+});
+
+test.each(['/chat', '/chat/', '/chat?from=bookmark'])('opens the chat directly at %s when authenticated', async path => {
   window.history.replaceState(null, '', path);
   render(<App />);
-  expect(screen.getByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
+  expect(await screen.findByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Get Started' })).not.toBeInTheDocument();
 });
 
-test('Get Started updates the URL and a fresh app mount stays on the chat page', () => {
+test('Get Started updates the URL and a fresh app mount stays on the chat page', async () => {
   const pushState = jest.spyOn(window.history, 'pushState');
   const { unmount } = render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Get Started' }));
   expect(pushState).toHaveBeenCalledWith(null, '', '/chat');
   expect(window.location.pathname).toBe('/chat');
-  expect(screen.getByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
+  expect(await screen.findByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
   unmount();
   render(<App />);
-  expect(screen.getByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
+  expect(await screen.findByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
   expect(pushState).toHaveBeenCalledTimes(1);
 });
 
-test('Back to Home updates the URL and a fresh app mount stays on the homepage', () => {
+test('Back to Home updates the URL and a fresh app mount stays on the homepage', async () => {
   window.history.replaceState(null, '', '/chat');
   const { unmount } = render(<App />);
-  fireEvent.click(screen.getByRole('button', { name: 'Back to Home' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Back to Home' }));
   expect(window.location.pathname).toBe('/');
   expect(screen.getByRole('button', { name: 'Get Started' })).toBeInTheDocument();
   unmount();
@@ -56,6 +73,7 @@ test('browser Back and Forward synchronize the view and preserve landing anchors
   window.history.replaceState(null, '', '/#recipes');
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Get Started' }));
+  await screen.findByRole('main', { name: 'Recipe chat' });
   await act(async () => {
     await new Promise<void>(resolve => {
       window.addEventListener('popstate', () => resolve(), { once: true });
@@ -72,7 +90,7 @@ test('browser Back and Forward synchronize the view and preserve landing anchors
     });
   });
   expect(window.location.pathname).toBe('/chat');
-  expect(screen.getByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
+  expect(await screen.findByRole('main', { name: 'Recipe chat' })).toBeInTheDocument();
 });
 
 test('does not treat unrelated paths as the chat route', () => {

@@ -2,13 +2,17 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 import LandingPage from './components/LandingPage';
 import NutriThriveChatbot from './components/NutriThriveChatbot';
-import { useAccessLogout } from './components/AccessGate';
+import AccessGate, { useAccessLogout } from './components/AccessGate';
 
 const getCurrentView = (): 'landing' | 'chatbot' =>
   window.location.pathname.replace(/\/+$/, '') === '/chat' ? 'chatbot' : 'landing';
 
-function App() {
+function ProtectedChatbot({ onBackToHome }: { onBackToHome: () => void }) {
   const onLogout = useAccessLogout();
+  return <NutriThriveChatbot onBackToHome={onBackToHome} onLogout={onLogout} />;
+}
+
+function App() {
   const [currentView, setCurrentView] = useState(getCurrentView);
 
   useEffect(() => {
@@ -33,9 +37,11 @@ function App() {
   return (
     <div className="App">
       {currentView === 'landing' ? (
-        <LandingPage onGetStarted={handleNavigateToChatbot} onLogout={onLogout} />
+        <LandingPage onGetStarted={handleNavigateToChatbot} />
       ) : (
-        <NutriThriveChatbot onBackToHome={handleBackToHome} onLogout={onLogout} />
+        <AccessGate>
+          <ProtectedChatbot onBackToHome={handleBackToHome} />
+        </AccessGate>
       )}
     </div>
   );
