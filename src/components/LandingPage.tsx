@@ -100,7 +100,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onLogout }) => 
           </figure>
         </section>
 
-        <SeasonalRecipesSection onStartChat={startChat} />
+        <SeasonalRecipesSection />
 
         <section className="home-sources home-container" aria-label="Recipe database sources">
           <div className="home-sources-bar">

@@ -189,7 +189,7 @@
 .thrive-home .home-recipe-modal-directions p { font-size: 13.5px; line-height: 1.7; color: #344738; margin: 0; }
 
 .thrive-home .home-recipe-modal-footer {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap;
   padding: 16px 28px; border-top: 1px solid #e2e6d9; background: #ffffff;
 }
 .thrive-home .home-recipe-modal-footer p { font-size: 12.5px; color: var(--home-muted); margin: 0; }

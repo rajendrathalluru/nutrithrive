@@ -14,7 +14,6 @@ export interface SeasonalRecipe {
   source: string;
   difficulty: 'Easy' | 'Moderate' | 'More Involved';
   difficultyTone: 'sage' | 'wheat' | 'terra';
-  servingsLabel: string;
   summary: string;
   highlights: string[];
   image: string;
@@ -32,7 +31,6 @@ export const WINTER_SEASONAL_RECIPES: SeasonalRecipe[] = [
     source: 'This Savory Vegan',
     difficulty: 'Easy',
     difficultyTone: 'sage',
-    servingsLabel: '8 tacos',
     summary:
       'Crispy oven-baked corn tortillas layered with smashed black beans, seasoned roasted potatoes, tender poblano peppers, and a bright garlic-lime sauce.',
     highlights: ['Oven-baked', 'Plant-forward', 'Crispy corn tortillas'],
@@ -93,7 +91,6 @@ export const WINTER_SEASONAL_RECIPES: SeasonalRecipe[] = [
     source: 'Greater Chicago Food Depository',
     difficulty: 'Moderate',
     difficultyTone: 'wheat',
-    servingsLabel: '4 servings',
     summary:
       'Whole-wheat pasta tossed with tender simmered butternut squash, diced tomatoes, garlic, and a gentle kick of red pepper flakes.',
     highlights: ['Whole wheat', '5 simple steps', 'Creamy option'],
@@ -142,7 +139,6 @@ export const WINTER_SEASONAL_RECIPES: SeasonalRecipe[] = [
     source: 'Tufts University',
     difficulty: 'More Involved',
     difficultyTone: 'terra',
-    servingsLabel: 'Serves 6',
     summary:
       'A hearty one-pot winter stew brimming with fiber-rich black-eyed peas, chewy pearl barley, sun-dried tomatoes, fresh oregano, and tender kale.',
     highlights: ['One-pot stew', 'High fiber', 'Make-ahead friendly'],

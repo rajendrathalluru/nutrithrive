@@ -2,11 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BookOpen, Check, ChefHat, Lightbulb, Snowflake, UtensilsCrossed, X } from 'lucide-react';
 import { SeasonalRecipe, WINTER_SEASONAL_RECIPES } from '../data/seasonalRecipes';
 
-interface SeasonalRecipesSectionProps {
-  onStartChat?: () => void;
-}
+interface SeasonalRecipesSectionProps {}
 
-const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = ({ onStartChat }) => {
+const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = () => {
   const [selectedRecipe, setSelectedRecipe] = useState<SeasonalRecipe | null>(null);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -47,19 +45,7 @@ const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = ({ onStart
       aria-labelledby="home-seasonal-heading"
     >
       <div className="home-seasonal-header">
-        <div>
-          <p className="home-eyebrow">
-            <Snowflake size={13} strokeWidth={1.8} aria-hidden="true" className="home-seasonal-flake" />
-            Winter seasonal highlight
-          </p>
-          <h2 id="home-seasonal-heading">
-            Cozy, nourishing plates<br />
-            <em>for the season.</em>
-          </h2>
-        </div>
-        <p className="home-seasonal-subtitle">
-          Three handpicked winter recipes rich in whole grains, vegetables, and plant-forward flavor—ready to cook tonight or customize in chat.
-        </p>
+        <h2 id="home-seasonal-heading">Seasonal Highlights</h2>
       </div>
 
       <div className="home-seasonal-grid">
@@ -78,7 +64,6 @@ const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = ({ onStart
                   <ChefHat size={12} aria-hidden="true" />
                   {recipe.difficulty}
                 </span>
-                <span className="home-yield-pill">{recipe.servingsLabel}</span>
               </div>
               <span className="home-seasonal-img-note">AI-created image</span>
             </div>
@@ -150,7 +135,6 @@ const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = ({ onStart
                     <ChefHat size={12} aria-hidden="true" />
                     Difficulty: {selectedRecipe.difficulty}
                   </span>
-                  <span className="home-yield-pill">{selectedRecipe.servingsLabel}</span>
                 </div>
                 <h2 id="seasonal-modal-title">{selectedRecipe.title}</h2>
                 <p className="home-recipe-modal-source">Recipe provided by {selectedRecipe.source}</p>
@@ -222,7 +206,6 @@ const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = ({ onStart
             </div>
 
             <div className="home-recipe-modal-footer">
-              <p>Want to adjust ingredients, texture, or seasonings?</p>
               <div className="home-recipe-modal-actions">
                 <button
                   type="button"
@@ -231,18 +214,6 @@ const SeasonalRecipesSection: React.FC<SeasonalRecipesSectionProps> = ({ onStart
                 >
                   Close
                 </button>
-                {onStartChat && (
-                  <button
-                    type="button"
-                    className="home-button home-modal-primary"
-                    onClick={() => {
-                      setSelectedRecipe(null);
-                      onStartChat();
-                    }}
-                  >
-                    Customize in Thrivewell <ArrowUpRight size={16} aria-hidden="true" />
-                  </button>
-                )}
               </div>
             </div>
           </div>

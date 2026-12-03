@@ -22,13 +22,14 @@ test('displays the three Winter Seasonal Highlight recipes above Evidence-inform
   const onGetStarted = jest.fn();
   render(<LandingPage onGetStarted={onGetStarted} />);
 
-  const seasonal = screen.getByRole('region', { name: /Cozy, nourishing plates/i });
+  const seasonal = screen.getByRole('region', { name: 'Seasonal Highlights' });
   const sources = screen.getByRole('region', { name: 'Recipe database sources' });
   expect(seasonal.compareDocumentPosition(sources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
   expect(within(seasonal).getByText('Easy Potato Poblano Tacos')).toBeInTheDocument();
   expect(within(seasonal).getByText('Pasta with Winter Squash & Tomatoes')).toBeInTheDocument();
   expect(within(seasonal).getByText('Black Eyed Pea Stew')).toBeInTheDocument();
+  expect(within(seasonal).queryByText(/8 tacos|4 servings|Serves 6/i)).not.toBeInTheDocument();
 
   const viewButtons = within(seasonal).getAllByRole('button', { name: /View recipe/i });
   expect(viewButtons).toHaveLength(3);
@@ -38,6 +39,7 @@ test('displays the three Winter Seasonal Highlight recipes above Evidence-inform
   expect(within(dialog).getByText(/Recipe provided by This Savory Vegan/i)).toBeInTheDocument();
   expect(within(dialog).getByText(/2 poblano peppers, de-seeded and sliced/i)).toBeInTheDocument();
   expect(within(dialog).getByText(/Preheat the oven to 425°F/i)).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: /Customize in Thrivewell/i })).not.toBeInTheDocument();
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Close recipe' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
