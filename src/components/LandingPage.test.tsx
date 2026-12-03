@@ -15,7 +15,32 @@ test('presents recipe inspiration with clear source and AI distinctions', () => 
   expect(screen.getByText('Meal inspiration · AI-created image')).toBeInTheDocument();
   expect(screen.getByText('Source attribution does not imply endorsement of Thrivewell.')).toBeInTheDocument();
   expect(screen.queryByText(/AICR Verified|95%|satisfaction rate/i)).not.toBeInTheDocument();
-  expect(screen.getByRole('img')).toHaveAccessibleName(/bowl of quinoa/i);
+  expect(screen.getByRole('img', { name: /bowl of quinoa/i })).toBeInTheDocument();
+});
+
+test('displays the three Winter Seasonal Highlight recipes above Evidence-informed nutrition and opens full recipe modal', () => {
+  const onGetStarted = jest.fn();
+  render(<LandingPage onGetStarted={onGetStarted} />);
+
+  const seasonal = screen.getByRole('region', { name: /Cozy, nourishing plates/i });
+  const sources = screen.getByRole('region', { name: 'Recipe database sources' });
+  expect(seasonal.compareDocumentPosition(sources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+  expect(within(seasonal).getByText('Easy Potato Poblano Tacos')).toBeInTheDocument();
+  expect(within(seasonal).getByText('Pasta with Winter Squash & Tomatoes')).toBeInTheDocument();
+  expect(within(seasonal).getByText('Black Eyed Pea Stew')).toBeInTheDocument();
+
+  const viewButtons = within(seasonal).getAllByRole('button', { name: /View recipe/i });
+  expect(viewButtons).toHaveLength(3);
+
+  fireEvent.click(viewButtons[0]);
+  const dialog = screen.getByRole('dialog', { name: 'Easy Potato Poblano Tacos' });
+  expect(within(dialog).getByText(/Recipe provided by This Savory Vegan/i)).toBeInTheDocument();
+  expect(within(dialog).getByText(/2 poblano peppers, de-seeded and sliced/i)).toBeInTheDocument();
+  expect(within(dialog).getByText(/Preheat the oven to 425°F/i)).toBeInTheDocument();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Close recipe' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
 test.each(['Get Started', 'Find your next meal', 'Explore recipes', 'Let’s find something good'])(

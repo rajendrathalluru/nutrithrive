@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, CookingPot, ExternalLink, Leaf, LogOut, Menu, MessageCircle, Package, SlidersHorizontal, Sparkles, Sprout, X } from 'lucide-react';
 import homeMeal from '../assets/images/home-meal.jpg';
+import SeasonalRecipesSection from './SeasonalRecipesSection';
 import './LandingPage.css';
 
 interface LandingPageProps {
@@ -9,6 +10,7 @@ interface LandingPageProps {
 }
 
 const navigation = [
+  { label: 'Winter recipes', href: '#seasonal-highlights' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Recipe inspiration', href: '#recipes' },
   { label: 'Our approach', href: '#approach' },
@@ -97,6 +99,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onLogout }) => 
             <figcaption>Meal inspiration · AI-created image</figcaption>
           </figure>
         </section>
+
+        <SeasonalRecipesSection onStartChat={startChat} />
 
         <section className="home-sources home-container" aria-label="Recipe database sources">
           <div className="home-sources-bar">

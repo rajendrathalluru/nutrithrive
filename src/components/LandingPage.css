@@ -59,6 +59,149 @@
 .thrive-home .home-meal-note > span { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; color: #6a8356; background: #f0f3e8; }
 .thrive-home .home-meal-note strong { font-size: 14px; font-weight: 500; color: var(--home-ink); }
 .thrive-home .home-hero-art figcaption { position: absolute; bottom: 0; right: 0; font-size: 10px; color: var(--home-muted); }
+
+/* Winter Seasonal Highlight Recipes */
+.thrive-home .home-seasonal { padding-block: 42px 58px; border-top: 1px solid var(--home-line); }
+.thrive-home .home-seasonal-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-bottom: 32px; }
+.thrive-home .home-seasonal-header .home-eyebrow { margin-bottom: 12px; color: #476850; }
+.thrive-home .home-seasonal-flake { color: #6b8868; flex-shrink: 0; }
+.thrive-home .home-seasonal-header h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.14; }
+.thrive-home .home-seasonal-subtitle { max-width: 380px; font-size: 13.5px; line-height: 1.8; color: var(--home-muted); }
+
+.thrive-home .home-seasonal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.thrive-home .home-seasonal-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid #e1e5d8; border-radius: 20px; background: #fffefa;
+  box-shadow: 0 8px 28px #253e310a;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.thrive-home .home-seasonal-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px #253e3114; border-color: #c9d4be; }
+
+.thrive-home .home-seasonal-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e8ebe0; }
+.thrive-home .home-seasonal-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+.thrive-home .home-seasonal-card:hover .home-seasonal-media img { transform: scale(1.04); }
+.thrive-home .home-seasonal-media-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 34, 25, 0.24) 0%, rgba(20, 34, 25, 0) 42%, rgba(20, 34, 25, 0.32) 100%); pointer-events: none; }
+
+.thrive-home .home-seasonal-badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.thrive-home .home-difficulty-pill,
+.thrive-home .home-yield-pill,
+.thrive-home .home-modal-season-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  backdrop-filter: blur(10px); letter-spacing: .01em;
+}
+.thrive-home .home-difficulty-sage { background: rgba(240, 247, 236, 0.94); color: #2f5739; border: 1px solid rgba(114, 150, 107, 0.35); }
+.thrive-home .home-difficulty-wheat { background: rgba(252, 246, 232, 0.94); color: #7a5f26; border: 1px solid rgba(182, 151, 86, 0.35); }
+.thrive-home .home-difficulty-terra { background: rgba(252, 240, 235, 0.94); color: #8c4b35; border: 1px solid rgba(182, 114, 92, 0.35); }
+.thrive-home .home-yield-pill { background: rgba(255, 255, 255, 0.9); color: #2d4234; border: 1px solid rgba(255, 255, 255, 0.65); }
+.thrive-home .home-seasonal-img-note {
+  position: absolute; right: 12px; bottom: 10px;
+  padding: 3px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 500;
+  color: rgba(255, 255, 255, 0.94); background: rgba(24, 38, 29, 0.52); backdrop-filter: blur(6px);
+}
+
+.thrive-home .home-seasonal-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+.thrive-home .home-seasonal-source { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #677a5c; margin-bottom: 8px; }
+.thrive-home .home-seasonal-body h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -.02em; color: var(--home-ink); }
+.thrive-home .home-seasonal-summary { margin-top: 10px; font-size: 13px; line-height: 1.7; color: var(--home-muted); }
+
+.thrive-home .home-seasonal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.thrive-home .home-seasonal-tags span { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 500; color: #465d48; background: #f1f4ea; border: 1px solid #e2e8d9; }
+
+.thrive-home .home-seasonal-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: auto; padding-top: 18px; border-top: 1px solid #ecefe4; margin-top: 18px;
+}
+.thrive-home .home-seasonal-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--home-muted); }
+.thrive-home .home-seasonal-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid #365b42;
+  background: #365b42; color: #ffffff; font-size: 12px; font-weight: 500;
+  transition: background .18s ease, transform .18s ease;
+}
+.thrive-home .home-seasonal-cta:hover { background: #264530; transform: translateY(-1px); }
+
+/* Seasonal Recipe Modal */
+.thrive-home .home-recipe-modal-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(24, 38, 29, 0.56); backdrop-filter: blur(6px);
+}
+.thrive-home .home-recipe-modal {
+  display: flex; flex-direction: column;
+  width: min(940px, 100%); max-height: min(88vh, 860px);
+  overflow: hidden; border-radius: 24px; background: #fbfaf6;
+  border: 1px solid #dfe4d6; box-shadow: 0 28px 80px rgba(17, 30, 22, 0.34);
+}
+.thrive-home .home-recipe-modal-hero { position: relative; height: 240px; flex-shrink: 0; overflow: hidden; background: #24382b; }
+.thrive-home .home-recipe-modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thrive-home .home-recipe-modal-hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 31, 23, 0.25) 0%, rgba(18, 31, 23, 0.78) 100%); }
+.thrive-home .home-recipe-modal-close {
+  position: absolute; top: 16px; right: 16px; z-index: 2;
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(20, 34, 25, 0.55); color: #ffffff;
+  backdrop-filter: blur(8px); transition: background .16s ease;
+}
+.thrive-home .home-recipe-modal-close:hover { background: rgba(20, 34, 25, 0.85); }
+.thrive-home .home-recipe-modal-hero-copy { position: absolute; left: 28px; right: 28px; bottom: 22px; z-index: 1; color: #ffffff; }
+.thrive-home .home-recipe-modal-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.thrive-home .home-modal-season-pill { background: rgba(255, 255, 255, 0.18); color: #f4f8f0; border: 1px solid rgba(255, 255, 255, 0.32); }
+.thrive-home .home-recipe-modal-hero-copy h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; color: #ffffff; margin: 0; }
+.thrive-home .home-recipe-modal-source { margin-top: 6px; font-size: 12px; color: rgba(244, 248, 240, 0.88); }
+
+.thrive-home .home-recipe-modal-content {
+  display: grid; grid-template-columns: 0.95fr 1.25fr;
+  overflow-y: auto; flex: 1; min-height: 0;
+}
+.thrive-home .home-recipe-modal-ingredients { padding: 26px 26px 28px 28px; background: #f3f5ec; border-right: 1px solid #e2e6d9; }
+.thrive-home .home-recipe-modal-directions { padding: 26px 28px 28px; background: #fbfaf6; }
+.thrive-home .home-modal-col-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dde3d3; margin-bottom: 16px; }
+.thrive-home .home-modal-col-heading h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 400; color: var(--home-ink); }
+.thrive-home .home-modal-col-heading small { font-size: 11px; color: var(--home-muted); }
+
+.thrive-home .home-ingredient-group { margin-bottom: 18px; }
+.thrive-home .home-ingredient-group:last-of-type { margin-bottom: 0; }
+.thrive-home .home-ingredient-group h4 { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4c6848; margin-bottom: 9px; }
+.thrive-home .home-ingredient-group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.thrive-home .home-ingredient-group label { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.55; color: #314435; cursor: pointer; }
+.thrive-home .home-ingredient-group label.is-checked { color: #7e8b7a; text-decoration: line-through; }
+.thrive-home .home-ingredient-group input[type='checkbox'] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.thrive-home .home-checkbox-box {
+  display: inline-grid; place-items: center; width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0;
+  border-radius: 5px; border: 1.5px solid #9eb196; background: #ffffff; color: #ffffff;
+  transition: background .15s ease, border-color .15s ease;
+}
+.thrive-home .home-ingredient-group label.is-checked .home-checkbox-box { background: #365b42; border-color: #365b42; }
+
+.thrive-home .home-recipe-modal-tips {
+  margin-top: 20px; padding: 14px 16px; border-radius: 14px;
+  background: #fdf9ee; border: 1px solid #eadfb8;
+}
+.thrive-home .home-recipe-modal-tips h4 { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #7c6227; margin-bottom: 8px; }
+.thrive-home .home-recipe-modal-tips ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.6; color: #5b4d2b; }
+
+.thrive-home .home-recipe-modal-directions ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.thrive-home .home-recipe-modal-directions li { display: flex; align-items: flex-start; gap: 13px; }
+.thrive-home .home-step-num {
+  display: inline-grid; place-items: center; width: 25px; height: 25px; flex-shrink: 0; margin-top: 1px;
+  border-radius: 50%; background: #eaf0e2; color: #365b42; font-size: 11.5px; font-weight: 700;
+}
+.thrive-home .home-recipe-modal-directions p { font-size: 13.5px; line-height: 1.7; color: #344738; margin: 0; }
+
+.thrive-home .home-recipe-modal-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 16px 28px; border-top: 1px solid #e2e6d9; background: #ffffff;
+}
+.thrive-home .home-recipe-modal-footer p { font-size: 12.5px; color: var(--home-muted); margin: 0; }
+.thrive-home .home-recipe-modal-actions { display: flex; align-items: center; gap: 10px; }
+.thrive-home .home-modal-secondary {
+  min-height: 42px; padding: 9px 16px; border-radius: 9px;
+  border: 1px solid #d5dccb; background: #f7f8f2; color: var(--home-ink);
+  font-size: 12.5px; font-weight: 500; transition: background .16s ease;
+}
+.thrive-home .home-modal-secondary:hover { background: #ecf0e4; }
+.thrive-home .home-modal-primary { min-height: 42px; padding: 9px 18px; gap: 10px; font-size: 12.5px; }
+
 .thrive-home .home-sources { display: flex; flex-direction: column; gap: 26px; padding-block: 38px 42px; border-block: 1px solid var(--home-line); }
 .thrive-home .home-sources-bar { display: grid; grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr)); align-items: center; gap: 18px; }
 .thrive-home .home-sources-lead .home-eyebrow { margin-bottom: 8px; }
@@ -164,6 +307,9 @@
   .thrive-home .home-hero { gap: 30px; padding-top: 42px; }
   .thrive-home h1 { font-size: 47px; }
   .thrive-home .home-hero-actions { gap: 13px; }
+  .thrive-home .home-seasonal-header { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .thrive-home .home-seasonal-subtitle { max-width: none; }
+  .thrive-home .home-seasonal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .thrive-home .home-sources-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .thrive-home .home-sources-lead { grid-column: 1 / -1; }
   .thrive-home .home-sources-story { grid-template-columns: 1fr; gap: 24px; padding: 26px; }
@@ -203,6 +349,16 @@
   .thrive-home .home-meal-frame img { aspect-ratio: 1.16; }
   .thrive-home .home-meal-note { left: 12px; bottom: 43px; padding: 12px 16px 12px 12px; font-size: 11px; gap: 10px; }
   .thrive-home .home-meal-note strong { font-size: 13px; }
+  .thrive-home .home-seasonal { padding-block: 32px 40px; }
+  .thrive-home .home-seasonal-grid { grid-template-columns: 1fr; gap: 16px; }
+  .thrive-home .home-recipe-modal-backdrop { padding: 12px; }
+  .thrive-home .home-recipe-modal { max-height: 92vh; border-radius: 18px; }
+  .thrive-home .home-recipe-modal-hero { height: 200px; }
+  .thrive-home .home-recipe-modal-hero-copy { left: 18px; right: 18px; bottom: 16px; }
+  .thrive-home .home-recipe-modal-content { grid-template-columns: 1fr; }
+  .thrive-home .home-recipe-modal-ingredients { padding: 20px 18px; border-right: none; border-bottom: 1px solid #e2e6d9; }
+  .thrive-home .home-recipe-modal-directions { padding: 20px 18px; }
+  .thrive-home .home-recipe-modal-footer { padding: 14px 18px; }
   .thrive-home .home-sources { gap: 20px; padding-block: 28px; }
   .thrive-home .home-sources-bar { grid-template-columns: 1fr; gap: 12px; }
   .thrive-home .home-sources-lead .home-eyebrow { justify-content: flex-start; }
